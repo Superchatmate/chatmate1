@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — ChatMate</title>
+  <meta name="description" content="Contact ChatMate for community support, abuse and moderation reports, privacy requests, or advertising inquiries." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="static-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" aria-label="ChatMate Home">
+        <span class="brand-wordmark">chatmate</span>
+        <span class="brand-badge">Free</span>
+      </a>
+      <nav class="static-nav" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="static-main">
+    <article class="legal-card">
+      <span class="legal-eyebrow">Support &amp; Inquiries</span>
+      <h1>Contact Us</h1>
+      <p class="legal-updated">Questions, moderation reports, privacy requests, or advertising partnerships</p>
+
+      <p>
+        Need help with an account, want to report policy-violating content, or interested in advertising on ChatMate? Send us a message using the form below.
+      </p>
+
+      <form id="contact-form" class="auth-form" style="margin-top:16px;">
+        <div class="field">
+          <label for="c-name">Your Name</label>
+          <input id="c-name" name="name" type="text" placeholder="Jane Doe" required />
+        </div>
+        <div class="field">
+          <label for="c-email">Email Address</label>
+          <input id="c-email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field full">
+          <label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic">
+            <option value="General Support">General Support</option>
+            <option value="Report Abuse / Moderation">Report Abuse / Moderation</option>
+            <option value="Privacy / Data Request (GDPR/CCPA)">Privacy / Data Request (GDPR/CCPA)</option>
+            <option value="Advertising / Sponsorship">Advertising / Sponsorship</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" placeholder="How can we help?" required style="min-height:120px;"></textarea>
+        </div>
+        <div id="contact-status" class="auth-error hidden" style="background:rgba(34,197,94,0.12);border-color:rgba(34,197,94,0.4);color:#86efac;"></div>
+        <div class="field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <span style="font-size:12px;color:var(--text-dim);">
+            Direct email (replace before launch): <a href="mailto:support@example.com" style="color:#60a5fa;">support@example.com</a>
+          </span>
+        </div>
+      </form>
+
+      <h2 style="margin-top:26px;">Publisher Verification</h2>
+      <p>
+        For programmatic advertising inquiries (Google AdSense, Google Ad Manager, or SSP partnerships), please review our authorized seller list at <a href="ads.txt"><code>/ads.txt</code></a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Contact</a>
+      <a href="ads.txt">ads.txt</a>
+      <button type="button" data-open-consent>Cookie Settings</button>
+    </div>
+    <div class="footer-copy">© 2026 ChatMate • All rights reserved</div>
+  </footer>
+
+  <script src="js/ads-config.js"></script>
+  <script src="js/consent.js"></script>
+  <script>
+    if (localStorage.getItem("chatmate_theme_v1") === "light") {
+      document.body.classList.add("light-theme");
+    }
+    document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const entry = {
+        name: String(fd.get("name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        topic: String(fd.get("topic") || "General Support"),
+        message: String(fd.get("message") || "").trim(),
+        sentAt: new Date().toISOString()
+      };
+      // Store locally in browser queue so static sites don't drop messages silently
+      try {
+        const key = "chatmate_contact_submissions_v1";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]");
+        prev.unshift(entry);
+        localStorage.setItem(key, JSON.stringify(prev.slice(0, 50)));
+      } catch (_) {}
+
+      const status = document.getElementById("contact-status");
+      status.textContent = "Thanks! Your message has been recorded in this static preview. For live production email delivery, connect Formspree, Netlify Forms, or your support email in contact.html.";
+      status.classList.remove("hidden");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

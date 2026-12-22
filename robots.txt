@@ -1,0 +1,18 @@
+# ChatMate robots.txt
+# Replace https://example.com with your live domain after deployment.
+
+User-agent: *
+Allow: /
+Allow: /ads.txt
+Allow: /about.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /contact.html
+Disallow: /admin.html
+Disallow: /data/
+
+# Google AdSense / Ad Manager crawler access
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

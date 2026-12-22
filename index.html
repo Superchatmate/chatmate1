@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatMate — Meet, Match &amp; Chat Free</title>
+  <meta name="description" content="ChatMate is a free, responsive community chat app for adults 18+. Join themed chat rooms, browse members, match, or jump into Guest Random Chat instantly." />
+  <meta name="keywords" content="free chat app, chat rooms, random chat, talk to strangers, online community, meet new friends" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f0a1f" />
+  <!-- Replace https://example.com with your live domain -->
+  <!-- <link rel="canonical" href="https://example.com/" /> -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ChatMate — Meet, Match &amp; Chat Free" />
+  <meta property="og:description" content="Join free themed chat rooms, browse online members, match, or start Guest Random Chat instantly." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChatMate — Meet, Match &amp; Chat Free" />
+  <meta name="twitter:description" content="Free community chat rooms, matching, and instant Guest Random Chat." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ChatMate",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Any",
+    "description": "Free community chat web application with themed chat rooms, matching, member browsing, and instant Guest Random Chat.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="announcement-banner" class="announcement-banner hidden"></div>
+
+  <div id="maintenance-overlay" class="maintenance-overlay hidden">
+    <div style="max-width:420px;">
+      <div class="brand-wordmark" style="font-size:32px;margin-bottom:10px;" data-brand-name>ChatMate</div>
+      <h2 style="margin-bottom:8px;">Under Maintenance</h2>
+      <p id="maintenance-message" style="color:var(--text-muted);margin-bottom:18px;"></p>
+      <a href="admin.html" class="btn btn-secondary">Open Admin Console</a>
+    </div>
+  </div>
+
+  <!-- Entry Screen / Auth Gate -->
+  <section id="auth-gate" class="auth-gate">
+    <div class="auth-topbar">
+      <div class="brand">
+        <span class="brand-wordmark" data-brand-name>chatmate</span>
+        <span class="brand-badge">Free</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="theme-pill" id="gate-theme-toggle" title="Toggle Dark/Light Theme">
+          <span class="theme-icon-label">🌙</span>
+        </button>
+        <a href="admin.html" class="pill-btn">Admin Console</a>
+      </div>
+    </div>
+
+    <div class="auth-hero">
+      <h1>Meet, Match &amp; Chat Instantly</h1>
+      <p>Create a free <strong data-brand-name>ChatMate</strong> account for full profiles, rooms &amp; matching — or jump straight into Guest Random Chat with no sign-up.</p>
+    </div>
+
+    <div class="auth-grid">
+      <!-- Left: Login / Sign Up Card -->
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Log In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="field full">
+            <label for="login-identifier">Username or Email</label>
+            <input id="login-identifier" name="identifier" type="text" placeholder="Enter username or email" required autocomplete="username" />
+          </div>
+          <div class="field full">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Your password" required autocomplete="current-password" />
+          </div>
+          <div id="login-error" class="auth-error hidden"></div>
+          <div class="field full" style="margin-top:4px;">
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Log In to ChatMate</button>
+          </div>
+          <div class="field full" style="font-size:11.5px;color:var(--text-dim);text-align:center;margin-top:2px;">
+            Demo passwords are SHA-256 hashed in browser / repo JSON. Don't reuse real-world passwords.
+          </div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form hidden">
+          <div class="field">
+            <label for="su-username">Username</label>
+            <input id="su-username" name="username" type="text" placeholder="e.g. AlexVibes" required />
+          </div>
+          <div class="field">
+            <label for="su-email">Email / Display Name</label>
+            <input id="su-email" name="email" type="text" placeholder="alex@example.com" required />
+          </div>
+          <div class="field">
+            <label for="su-password">Password</label>
+            <input id="su-password" name="password" type="password" minlength="4" placeholder="Min 4 chars" required />
+          </div>
+          <div class="field">
+            <label for="su-age">Age (18+)</label>
+            <input id="su-age" name="age" type="number" min="18" max="99" value="23" required />
+          </div>
+          <div class="field">
+            <label for="su-country">Country</label>
+            <input id="su-country" name="country" type="text" placeholder="e.g. USA" value="USA" required />
+          </div>
+          <div class="field">
+            <label for="su-gender">Gender</label>
+            <select id="su-gender" name="gender">
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option selected>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="su-mood">Mood (optional)</label>
+            <select id="su-mood" name="mood">
+              <option value="Happy">😊 Happy</option>
+              <option value="Chill">😌 Chill</option>
+              <option value="Chatty">💬 Chatty</option>
+              <option value="Excited">🎉 Excited</option>
+              <option value="Music">🎧 Music</option>
+              <option value="Gaming">🎮 Gaming</option>
+              <option value="Cozy">☕ Cozy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="su-avatar">Avatar URL (optional)</label>
+            <input id="su-avatar" name="avatarUrl" type="url" placeholder="https://..." />
+          </div>
+          <div class="field full">
+            <label for="su-bio">Short Bio</label>
+            <input id="su-bio" name="bio" type="text" placeholder="Say something fun about yourself..." />
+          </div>
+          <div id="signup-error" class="auth-error hidden"></div>
+          <div class="field full" style="margin-top:2px;">
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Sign Up &amp; Enter ChatMate</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Instant Random Chat (Guest) -->
+      <div class="auth-card guest-card">
+        <div>
+          <span class="guest-badge">⚡ No Login Required</span>
+          <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">Random Chat (Guest)</h2>
+          <p style="font-size:13.5px;color:var(--text-muted);">
+            Just pick a display name and jump straight into live 1-on-1 Random Chat with other online guests and members.
+          </p>
+          <ul class="guest-perk-list">
+            <li>No email, password, or account needed</li>
+            <li>Instant multi-tab guest pairing via live heartbeat</li>
+            <li>Switch partners anytime with Next Stranger</li>
+            <li>Upgrade to a free account whenever you want</li>
+          </ul>
+        </div>
+
+        <form id="guest-form" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="field">
+            <label for="guest-name-input">Display Username</label>
+            <input id="guest-name-input" type="text" placeholder="e.g. NightOwl42" maxlength="28" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;font-size:13.5px;">
+            Start Random Chat →
+          </button>
+          <div id="guest-live-count" style="font-size:11.5px;color:var(--text-muted);text-align:center;">
+            ● Checking live online members...
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="gate-ad-slot" style="max-width:1040px;width:100%;margin:22px auto 0;padding:0 16px;"></div>
+
+    <footer class="gate-footer" aria-label="Legal and site information">
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+        <a href="ads.txt">ads.txt</a>
+        <button type="button" data-open-consent>Cookie Settings</button>
+      </div>
+      <div class="footer-copy">© 2026 <span data-brand-name>ChatMate</span> • 18+ Community • Authorized digital sellers listed in <code>/ads.txt</code></div>
+    </footer>
+  </section>
+
+  <!-- Authenticated / Guest App Wrapper -->
+  <div id="app-wrapper" class="hidden">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" data-nav="browse" aria-label="Home">
+          <span class="brand-wordmark" data-brand-name>chatmate</span>
+          <span class="brand-badge" id="topbar-mode-badge">Free</span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button class="nav-btn active" data-nav="browse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Browse
+          </button>
+          <button class="nav-btn" data-nav="match">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Match
+          </button>
+          <button class="nav-btn" data-nav="rooms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Chat Rooms
+          </button>
+          <button class="nav-btn" data-nav="random">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            Random Chat
+          </button>
+          <button class="nav-btn" data-nav="strangers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            Talk to Strangers
+          </button>
+          <button class="nav-btn" data-nav="friends">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            Friends
+          </button>
+          <button class="nav-btn" data-nav="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </button>
+          <button class="nav-btn" data-nav="blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Blog
+          </button>
+        </nav>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="btn-notifications" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-pokes" title="Friend Pokes &amp; Views">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="badge-dot" id="poke-badge">1</span>
+          </button>
+          <button class="icon-btn" id="btn-messages" title="Direct Messages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span class="badge-dot" id="dm-badge">2</span>
+          </button>
+
+          <div class="user-menu-wrap">
+            <button class="avatar-menu-btn" id="btn-avatar-menu" title="Account Menu">
+              <span id="nav-avatar-initials">ME</span>
+            </button>
+            <div id="avatar-dropdown" class="avatar-dropdown hidden">
+              <div class="avatar-dropdown-head">
+                <div id="dd-user-name" style="font-weight:800;font-size:13.5px;">User</div>
+                <div id="dd-user-meta" style="font-size:11.5px;color:var(--text-muted);">Online</div>
+              </div>
+              <button id="dd-profile">👤 My Profile</button>
+              <button id="dd-create-account" class="hidden" style="color:#f472b6;">✨ Create Free Account</button>
+              <a href="admin.html">⚙️ Admin Console</a>
+              <button id="dd-logout" class="logout-item">↪ Log Out</button>
+            </div>
+          </div>
+
+          <button class="theme-pill" id="btn-theme-toggle" title="Toggle Dark/Light Theme">
+            <span id="theme-icon" class="theme-icon-label">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="app-shell">
+      <main class="main-panel" id="main-content">
+        <!-- Dynamic view rendered by js/app.js -->
+      </main>
+
+      <aside class="right-sidebar">
+        <div class="sidebar-card" id="sidebar-self-card"></div>
+
+        <div class="sidebar-card">
+          <h3>Find Members</h3>
+          <input
+            type="text"
+            id="search-username"
+            class="search-input"
+            placeholder="Find by Username"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="gradient-panel" id="side-panel-1">
+          <div>
+            <h4>ChatMate Live Rooms</h4>
+            <p>Jump straight into themed group chats or open a second tab to watch BroadcastChannel sync live.</p>
+          </div>
+          <button class="panel-cta" data-nav="rooms">Enter Rooms →</button>
+        </div>
+
+        <div id="side-ad-panel">
+          <aside class="ad-banner ad-slot-compact" data-ad-slot="sidebarRect" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            <span class="ad-text" id="side-ad-text">Responsive Sidebar Ad Slot (300×250)</span>
+          </aside>
+        </div>
+      </aside>
+    </div>
+
+    <div id="footer-ad-slot" style="max-width:1480px;margin:0 auto;padding:0 16px;"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-pills">
+        <button class="footer-pill" data-nav="random">Random Chat</button>
+        <button class="footer-pill" data-nav="strangers">Talk to Strangers</button>
+        <button class="footer-pill" data-nav="rooms">Chat Rooms</button>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="ads.txt">ads.txt</a>
+        <button type="button" data-open-consent>Cookie Settings</button>
+        <button type="button" data-policy="password">Update Password</button>
+        <button type="button" data-policy="delete">Delete Account</button>
+        <a href="admin.html" style="color:#c084fc;font-weight:600;">Admin Console</a>
+      </div>
+      <div class="footer-copy">© <span id="footer-year">2026</span> <span data-brand-name>ChatMate</span> • 18+ Community • Powered by GitHub JSON Storage</div>
+    </footer>
+  </div>
+
+  <!-- Live DM Drawer -->
+  <div id="chat-drawer" class="chat-drawer hidden">
+    <div class="chat-drawer-head">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span class="status-dot"></span>
+        <span id="drawer-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chat</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="drawer-close" style="color:#fff;font-size:18px;padding:0 4px;" aria-label="Close chat">×</button>
+      </div>
+    </div>
+    <div id="drawer-messages" class="chat-messages"></div>
+    <form id="drawer-form" class="chat-input-row">
+      <input id="drawer-input" type="text" placeholder="Type a message..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary" style="border-radius:999px;padding:8px 14px;">Send</button>
+    </form>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-content"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ads-config.js"></script>
+  <script src="js/consent.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/github-db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

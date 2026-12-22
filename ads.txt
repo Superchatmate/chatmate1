@@ -1,0 +1,65 @@
+# ==============================================================================
+# ChatMate — ads.txt (IAB Tech Lab v1.1 Authorized Digital Sellers)
+# ==============================================================================
+# Place this file at the ROOT of your public domain so it is accessible at:
+#   https://YOUR-DOMAIN.com/ads.txt
+#
+# Served as plain text (text/plain; charset=utf-8).
+# IMPORTANT: Replace ALL placeholder IDs below with your real, approved
+# seller/publisher IDs BEFORE deploying for live monetization.
+# Remove the leading "#" ONLY on networks where you have an active account.
+# ==============================================================================
+
+# Optional domain declarations (replace example.com with your live domain)
+# OWNERDOMAIN=example.com
+# MANAGERDOMAIN=example.com
+
+# ------------------------------------------------------------------------------
+# 1. Google AdSense (REPLACE pub-XXXXXXXXXXXXXXXX with your AdSense Publisher ID)
+#    Certification Authority ID for Google: f08c47fec0942fa0
+# ------------------------------------------------------------------------------
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+
+# ------------------------------------------------------------------------------
+# 2. Google Ad Manager (GAM / AdX)
+#    If you use your own GAM account directly, keep relationship as DIRECT.
+#    If managed via a MCM / partner network, use RESELLER and their publisher ID.
+# ------------------------------------------------------------------------------
+# google.com, pub-YYYYYYYYYYYYYYYY, DIRECT, f08c47fec0942fa0
+# google.com, pub-ZZZZZZZZZZZZZZZZ, RESELLER, f08c47fec0942fa0
+
+# ------------------------------------------------------------------------------
+# 3. Other SSPs / DSPs / Exchanges (Uncomment & add YOUR verified seller IDs)
+# ------------------------------------------------------------------------------
+# Magnite (formerly Rubicon Project)
+# rubiconproject.com, 00000, DIRECT, 0bfd66d529a55807
+
+# PubMatic
+# pubmatic.com, 000000, DIRECT, 5d62403b186f2ace
+
+# OpenX
+# openx.com, 000000000, DIRECT, 6a698e2ec38604c6
+
+# Index Exchange (Casale Media)
+# indexexchange.com, 000000, DIRECT, 50b1c356f2c5c8fc
+
+# Xandr / AppNexus
+# appnexus.com, 0000, DIRECT, f5ab79cb980f11d1
+
+# TripleLift
+# triplelift.com, 0000, DIRECT, 6c33edb13117fd86
+
+# Sovrn
+# sovrn.com, 000000, DIRECT, fafdf38b16bf6b2b
+
+# Amazon Publisher Services (TAM / UAM)
+# amazon.com, 000000, DIRECT, 0a5b0c0d0e0f1234
+
+# Media.net
+# media.net, 000000000, DIRECT
+
+# Taboola
+# taboola.com, 0000000, DIRECT, c228e6794e811952
+
+# Note: Do NOT add unauthorized reseller entries. Keep only seller IDs provided
+# inside your own Google AdSense, Google Ad Manager, or SSP dashboards.
